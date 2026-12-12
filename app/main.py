@@ -8,9 +8,20 @@ from app.api.routes.projects import router as projects_router
 from app.api.routes.tasks import router as tasks_router
 from app.api.routes.project_members import router as project_members_router
 from  app.api.routes.auth import router as auth_router
+from fastapi.middleware.cors import CORSMiddleware
 
 
-app = FastAPI(title="DevFlow")
+app = FastAPI(title="taskforge")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.include_router(users_router)
 app.include_router(projects_router)
@@ -21,7 +32,7 @@ app.include_router(auth_router)
 
 @app.get("/")
 def home():
-    return {"message": "DevFlow API is running"}
+    return {"message": "taskforge API is running"}
 
 
 @app.get("/health/db")
